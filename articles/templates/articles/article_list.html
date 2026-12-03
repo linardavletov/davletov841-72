@@ -1,0 +1,41 @@
+
+{% extends 'articles/base.html' %}
+
+{% block content %}
+
+<h1>Все статьи</h1>
+
+<a href="{% url 'article_create' %}" class="button">
+    Создать статью
+</a>
+
+{% for article in articles %}
+
+<div class="article">
+
+    <h2>{{ article.title }}</h2>
+
+    <p>{{ article.content|linebreaks }}</p>
+
+    <div class="date">
+        {{ article.created_at|date:"d.m.Y H:i" }}
+    </div>
+
+    <br>
+
+    <a class="edit-link"
+       href="{% url 'article_edit' article.pk %}">
+        Редактировать
+    </a>
+
+</div>
+
+{% empty %}
+
+<div class="article">
+    Статей пока нет. Создайте первую статью!
+</div>
+
+{% endfor %}
+
+{% endblock %}
